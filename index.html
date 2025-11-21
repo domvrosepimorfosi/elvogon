@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Εύλογον - Εξάσκηση Αυθόρμητου Λόγου</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-dark: #1a1a2e;
+            --bg-medium: #16213e;
+            --primary: #e94560;
+            --secondary: #16c79a;
+            --accent: #0f3460;
+            --text-light: #e0e0e0;
+            --text-muted: #a0a0c0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 750px;
+            background-color: var(--bg-medium);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* --- Intro Page Styles --- */
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px; /* Λίγο μεγαλύτερο κενό για να αναπνέει το λογότυπο */
+            margin-bottom: 10px;
+        }
+
+        .title-container h1 {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .logo-img {
+            height: 60px; /* Ελαφρώς μεγαλύτερο λογότυπο */
+            width: auto;
+        }
+
+        #intro-page p {
+            line-height: 1.7;
+            color: var(--text-muted);
+        }
+        
+        .instructions {
+            text-align: left;
+            background-color: var(--accent);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            margin: 0;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        #level-selector {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            border-radius: 8px;
+            border: 2px solid var(--accent);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 20px 0;
+        }
+        
+        .credit-line {
+            font-style: italic;
+            color: var(--text-muted);
+            margin: 20px 0;
+        }
+
+        /* --- Practice Page Styles --- */
+        #practice-page {
+            display: none;
+        }
+
+        #prompt-section {
+            background-color: var(--accent);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid var(--bg-dark);
+        }
+
+        #prompt-text {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        #live-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .stat-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--text-muted);
+        }
+        
+        #status-indicator {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: #555;
+            transition: background-color 0.5s;
+        }
+
+        /* --- Buttons --- */
+        .controls button, #start-practice-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: 600;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        #start-practice-btn {
+            background-color: #533483;
+            color: white;
+        }
+        
+        #new-topic-btn {
+            font-family: 'Poppins', sans-serif;
+            background-color: #533483;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            
+            font-size: 1.4em;
+            padding: 18px 40px;
+            width: 100%;
+            max-width: 500px;
+            margin: 10px auto 25px;
+            display: block;           
+            box-shadow: 0 6px 15px rgba(83, 52, 131, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        #new-topic-btn:hover {
+            background-color: #6b44a3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(83, 52, 131, 0.7);
+        }
+        
+        #start-btn {
+            background-color: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        #stop-btn, #back-btn {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        
+        #report-section {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            text-align: left;
+            display: none;
+        }
+        
+        #report-section h2 {
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        #final-transcript {
+            background-color: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+        
+        #final-transcript p {
+            margin: 0;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div id="intro-page">
+            <div class="title-container">
+                <img src="greek logo.png" alt="Greek Logo" class="logo-img">
+                <h1>Εύλογον</h1>
+            </div>
+            <p>Αυτή η εφαρμογή σε βοηθά να εξασκηθείς στον αυθόρμητο προφορικό λόγο. Παρέχει ζωντανή ανατροφοδότηση για τη ροή, τον ρυθμό και τη χρήση λέξεων "γεμίσματος" — χωρίς να καταγράφει τη φωνή σου.</p>
+            
+            <div class="instructions">
+                <strong>Πώς λειτουργεί:</strong>
+                <ol>
+                    <li>Επίλεξε το επίπεδό σου παρακάτω (Γυμνάσιο ή Λύκειο).</li>
+                    <li>Πάρε ένα τυχαίο θέμα και μίλησε για ένα λεπτό.</li>
+                    <li>Παρακολούθησε τα στατιστικά σου καθώς μιλάς.</li>
+                    <li>Δες την αναφορά επίδοσης όταν τελειώσει ο χρόνος.</li>
+                </ol>
+            </div>
+
+            <label for="level-selector" style="font-weight: 600;">Επίλεξε επίπεδο:</label>
+            <select id="level-selector">
+                <option value="gymnasio">Γυμνάσιο (Περιγραφή & Απλή Επιχειρηματολογία)</option>
+                <option value="a-lykeiou">Α' Λυκείου (Αφήγηση & Άποψη)</option>
+                <option value="b-c-lykeiou">Β' & Γ' Λυκείου (Επιχειρηματολογία & Ανάλυση)</option>
+            </select>
+
+            <button id="start-practice-btn">Έναρξη Εξάσκησης</button>
+            
+            <p class="credit-line">Σχεδιάστηκε από τον Παναγιώτη Δόμβρο, Εκπαιδευτικό Αγγλικής & Θεατρικής Αγωγής</p>
+        </div>
+
+        <div id="practice-page">
+            <h2 id="current-level-display" style="color: var(--secondary);"></h2>
+            
+            <button id="new-topic-btn">ΝΕΟ ΘΕΜΑ</button>
+            
+            <div id="prompt-section">
+                <p id="prompt-text">Πάτησε "ΝΕΟ ΘΕΜΑ" για να ξεκινήσεις.</p>
+            </div>
+
+            <div id="live-stats">
+                <div class="stat-box">
+                    <div id="timer" class="stat-value">60</div>
+                    <div class="stat-label">Χρόνος</div>
+                </div>
+                <div class="stat-box">
+                    <div id="filler-words" class="stat-value">0</div>
+                    <div class="stat-label">Λέξεις 'Γεμίσματος'</div>
+                </div>
+                <div class="stat-box">
+                    <div id="wpm" class="stat-value">0</div>
+                    <div class="stat-label">Λέξεις/Λεπτό</div>
+                </div>
+                <div class="stat-box">
+                    <div id="status-indicator" class="stat-value"></div>
+                    <div class="stat-label">Κατάσταση</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" disabled>Έναρξη Ομιλίας</button>
+                <button id="stop-btn" disabled>Τέλος (Νωρίτερα)</button>
+                <button id="back-btn">Επιστροφή</button>
+            </div>
+            
+            <div id="report-section">
+                <h2>Αναφορά Ανάλυσης</h2>
+                <h3>Τελικό Κείμενο:</h3>
+                <div id="final-transcript"><p>Η ομιλία σου θα εμφανιστεί εδώ...</p></div>
+                <h3>Σύνοψη:</h3>
+                <p id="final-summary">Τα τελικά στατιστικά θα εμφανιστούν εδώ.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        ✨ Σχεδιάστηκε από τον Παναγιώτη Δόμβρο, Εκπαιδευτικό Αγγλικής & Θεατρικής Αγωγής, All Rights Reserved ✨
+    </footer>
+
+    <script>
+        // --- DOM Elements ---
+        const introPage = document.getElementById('intro-page');
+        const practicePage = document.getElementById('practice-page');
+        const levelSelector = document.getElementById('level-selector');
+        const startPracticeBtn = document.getElementById('start-practice-btn');
+        const backBtn = document.getElementById('back-btn');
+        const currentLevelDisplay = document.getElementById('current-level-display');
+        
+        const newTopicBtn = document.getElementById('new-topic-btn');
+        const promptText = document.getElementById('prompt-text');
+        const startBtn = document.getElementById('start-btn');
+        const stopBtn = document.getElementById('stop-btn');
+        const timerEl = document.getElementById('timer');
+        const fillerWordsEl = document.getElementById('filler-words');
+        const wpmEl = document.getElementById('wpm');
+        const statusIndicator = document.getElementById('status-indicator');
+        const reportSection = document.getElementById('report-section');
+        const finalTranscriptEl = document.getElementById('final-transcript');
+        const finalSummaryEl = document.getElementById('final-summary');
+
+        // --- Configuration ---
+        const SESSION_DURATION = 60;
+        
+        const PROMPTS = {
+            "gymnasio": [
+                // Περιγραφικά θέματα
+                "Περίγραψε το αγαπημένο σου ζώο.", 
+                "Τι έκανες το περασμένο Σαββατοκύριακο;", 
+                "Μίλησε για την οικογένειά σου.", 
+                "Ποιο είναι το αγαπημένο σου φαγητό και γιατί;", 
+                "Περίγραψε τον καλύτερο σου φίλο/φίλη.", 
+                "Τι σου αρέσει να κάνεις στον ελεύθερο χρόνο σου;", 
+                "Μίλησε για τις διακοπές των ονείρων σου.", 
+                "Περίγραψε το σπίτι ή το δωμάτιό σου.", 
+                "Ποια είναι η αγαπημένη σου εποχή και γιατί;", 
+                "Μίλησε για ένα μάθημα που σου αρέσει στο σχολείο.", 
+                "Τι σε κάνει χαρούμενο/η;", 
+                "Περίγραψε μια συνηθισμένη μέρα στη ζωή σου.", 
+                "Ποιο είναι το αγαπημένο σου μέρος στην Ελλάδα;", 
+                "Μίλησε για την αγαπημένη σου ταινία ή σειρά.", 
+                "Τι δουλειά θα ήθελες να κάνεις στο μέλλον;",
+                // ΝΕΑ: Απλά επιχειρηματολογικά θέματα (Διλήμματα)
+                "Είναι καλύτερο να διαβάζεις βιβλίο ή να βλέπεις ταινία; Γιατί;",
+                "Πρέπει να επιτρέπονται τα κινητά στο σχολείο;",
+                "Είναι καλύτερα να ζεις στην πόλη ή στο χωριό;",
+                "Ομαδικά ή ατομικά αθλήματα; Ποια προτιμάς και γιατί;",
+                "Καλοκαίρι ή Χειμώνας; Υποστήριξε την άποψή σου."
+            ],
+            "a-lykeiou": [
+                "Ποια είναι τα πλεονεκτήματα και τα μειονεκτήματα της ζωής σε μια μεγαλούπολη;", 
+                "Συζήτησε τη σημασία ενός υγιεινού τρόπου ζωής.", 
+                "Πρέπει όλοι οι μαθητές να μαθαίνουν μια ξένη γλώσσα; Γιατί;", 
+                "Μίλησε για μια φορά που αντιμετώπισες μια μεγάλη πρόκληση.", 
+                "Ποιες είναι οι επιπτώσεις της τεχνολογίας στην καθημερινότητά μας;", 
+                "Είναι πιο σημαντικό να είσαι πλούσιος ή ευτυχισμένος;", 
+                "Περίγραψε ένα πρότυπο που θαυμάζεις και εξήγησε γιατί.", 
+                "Τι μπορούμε να κάνουμε για την προστασία του περιβάλλοντος;", 
+                "Συζήτησε τον ρόλο της παράδοσης στη σύγχρονη κοινωνία.", 
+                "Ποια είναι τα οφέλη των ταξιδιών;", 
+                "Είναι η διαδικτυακή εκπαίδευση τόσο αποτελεσματική όσο η δια ζώσης;", 
+                "Σχολίασε μια είδηση που σου έκανε εντύπωση πρόσφατα.", 
+                "Ποια χαρακτηριστικά κάνουν έναν ηγέτη σωστό;", 
+                "Πώς το διαδίκτυο έχει αλλάξει τις κοινωνικές σχέσεις;", 
+                "Συζήτησε τη σημασία της δια βίου μάθησης."
+            ],
+            "b-c-lykeiou": [
+                "Σε ποιο βαθμό η αποτυχία είναι απαραίτητο συστατικό της επιτυχίας;", 
+                "Συζήτησε τις ηθικές προεκτάσεις της Τεχνητής Νοημοσύνης.", 
+                "Είναι η παγκοσμιοποίηση θετική ή αρνητική δύναμη στον σημερινό κόσμο;", 
+                "Λογοκρισία στα ΜΜΕ: είναι ποτέ δικαιολογημένη;", 
+                "Αξιολόγησε τον αντίκτυπο του καταναλωτισμού στις κοινωνικές αξίες.", 
+                "Πώς μπορούν οι κυβερνήσεις να αντιμετωπίσουν αποτελεσματικά την κλιματική αλλαγή;", 
+                "Η άνοδος της 'gig economy' (οικονομία της πλατφόρμας): ελευθερία ή εκμετάλλευση;", 
+                "Σε ποιο βαθμό η τέχνη αντικατοπτρίζει την κουλτούρα ή τη διαμορφώνει;", 
+                "Πρέπει η τριτοβάθμια εκπαίδευση να είναι δωρεάν για όλους;", 
+                "Συζήτησε τον ψυχολογικό αντίκτυπο των social media στην ταυτότητα των νέων.", 
+                "Είναι το βασικό εισόδημα μια βιώσιμη λύση για τη φτώχεια;", 
+                "Η ισορροπία μεταξύ εθνικής ασφάλειας και ατομικής ιδιωτικότητας.", 
+                "Ποια θα είναι η σημαντικότερη πρόκληση για την ανθρωπότητα τα επόμενα 50 χρόνια;", 
+                "Αξιολόγησε κριτικά την έννοια της 'κουλτούρας της ακύρωσης' (cancel culture).", 
+                "Είναι ο άνθρωπος από τη φύση του συνεργατικός ή ανταγωνιστικός;"
+            ]
+        };
+        
+        const FILLER_WORDS = ['ε', 'εε', 'χμ', 'λοιπόν', 'βασικά', 'ξέρεις', 'δηλαδή', 'τέλος πάντων', 'εμ', 'αα', 'οπότε'];
+
+        // --- Speech Recognition Setup ---
+        window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        if (window.SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'el-GR'; 
+        } else {
+            alert("Λυπούμαστε, ο περιηγητής σας δεν υποστηρίζει το Web Speech API. Παρακαλώ δοκιμάστε Chrome ή Edge σε υπολογιστή.");
+        }
+        
+        // --- State Variables ---
+        let currentLevel = 'gymnasio';
+        let isSpeaking = false;
+        let timerId = null;
+        let silenceTimerId = null;
+        let timeLeft = SESSION_DURATION;
+        let finalTranscript = '';
+
+        // --- Functions ---
+        
+        function showPracticePage() {
+            currentLevel = levelSelector.value;
+            const levelText = levelSelector.options[levelSelector.selectedIndex].text;
+            currentLevelDisplay.textContent = `Επίπεδο: ${levelText}`;
+            introPage.style.display = 'none';
+            practicePage.style.display = 'block';
+            resetPracticeUI();
+        }
+        
+        function showIntroPage() {
+            if (isSpeaking) stopSession();
+            introPage.style.display = 'block';
+            practicePage.style.display = 'none';
+        }
+
+        function resetPracticeUI() {
+            promptText.textContent = 'Πάτησε "ΝΕΟ ΘΕΜΑ" για να ξεκινήσεις.';
+            startBtn.disabled = true;
+            stopBtn.disabled = true;
+            reportSection.style.display = 'none';
+            timerEl.textContent = SESSION_DURATION;
+            fillerWordsEl.textContent = '0';
+            wpmEl.textContent = '0';
+            statusIndicator.style.backgroundColor = '#555';
+        }
+
+        function displayNewPrompt() {
+            const promptsForLevel = PROMPTS[currentLevel];
+            const prompt = promptsForLevel[Math.floor(Math.random() * promptsForLevel.length)];
+            promptText.textContent = prompt;
+            startBtn.disabled = false;
+            reportSection.style.display = 'none';
+        }
+
+        function startSession() {
+            if (!recognition) return;
+            
+            isSpeaking = true;
+            finalTranscript = '';
+            
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            newTopicBtn.disabled = true;
+            backBtn.disabled = true;
+            reportSection.style.display = 'none';
+            fillerWordsEl.textContent = '0';
+            wpmEl.textContent = '0';
+            timeLeft = SESSION_DURATION;
+            timerEl.textContent = timeLeft;
+            statusIndicator.style.backgroundColor = '#e94560';
+
+            recognition.start();
+
+            timerId = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    stopSession();
+                }
+            }, 1000);
+        }
+
+        function stopSession() {
+            if (!isSpeaking) return;
+
+            isSpeaking = false;
+            recognition.stop();
+            clearInterval(timerId);
+            clearTimeout(silenceTimerId);
+            
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            newTopicBtn.disabled = false;
+            backBtn.disabled = false;
+            statusIndicator.style.backgroundColor = '#555';
+            
+            generateReport();
+        }
+
+        function generateReport() {
+            const wordCount = finalTranscript.split(/\s+/).filter(word => word.length > 0).length;
+            const speakingDuration = SESSION_DURATION - timeLeft;
+            const wpm = speakingDuration > 0 ? (wordCount / speakingDuration) * 60 : 0;
+            const fillerCount = (finalTranscript.match(new RegExp(`\\b(${FILLER_WORDS.join('|')})\\b`, 'gi')) || []).length;
+
+            finalTranscriptEl.innerHTML = `<p>${finalTranscript || "Δεν ακούστηκε ομιλία."}</p>`;
+            finalSummaryEl.textContent = `Μιλήσατε για ${speakingDuration} δευτερόλεπτα, με μέσο ρυθμό ${Math.round(wpm)} Λέξεις/Λεπτό και ${fillerCount} λέξεις γεμίσματος.`;
+            reportSection.style.display = 'block';
+        }
+        
+        function handleRecognitionResult(event) {
+            if (!isSpeaking) return;
+
+            clearTimeout(silenceTimerId);
+            statusIndicator.style.backgroundColor = '#16c79a';
+
+            let interimTranscript = '';
+            let currentFinalTranscript = '';
+
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) {
+                    currentFinalTranscript += event.results[i][0].transcript.trim() + ' ';
+                } else {
+                    interimTranscript += event.results[i][0].transcript;
+                }
+            }
+
+            finalTranscript += currentFinalTranscript;
+            
+            const totalWords = finalTranscript.split(/\s+/).filter(word => word.length > 0).length;
+            const elapsedTime = SESSION_DURATION - timeLeft;
+            const currentWpm = elapsedTime > 0 ? Math.round((totalWords / elapsedTime) * 60) : 0;
+            const currentFillerCount = (finalTranscript.match(new RegExp(`\\b(${FILLER_WORDS.join('|')})\\b`, 'gi')) || []).length;
+            
+            wpmEl.textContent = currentWpm;
+            fillerWordsEl.textContent = currentFillerCount;
+            
+            silenceTimerId = setTimeout(() => {
+                statusIndicator.style.backgroundColor = '#f39c12'; 
+            }, 2500);
+        }
+
+        // --- Event Listeners ---
+        startPracticeBtn.addEventListener('click', showPracticePage);
+        backBtn.addEventListener('click', showIntroPage);
+        newTopicBtn.addEventListener('click', displayNewPrompt);
+        startBtn.addEventListener('click', startSession);
+        stopBtn.addEventListener('click', stopSession);
+
+        if (recognition) {
+            recognition.addEventListener('result', handleRecognitionResult);
+            recognition.addEventListener('end', () => {
+                if (isSpeaking) {
+                    recognition.start();
+                }
+            });
+        }
+
+    </script>
+</body>
+</html>
